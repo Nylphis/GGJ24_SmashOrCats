@@ -1,20 +1,25 @@
+using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
 public class SC_InputManager : MonoBehaviour
 {
+
     public static SC_InputManager instance;
 
     private InputMap playerInputActions;
 
     [HideInInspector] public string lastDeviceUsed;
-        
+
     [Header("General")]
     [HideInInspector] public InputAction upKey;
     [HideInInspector] public InputAction downKey;
     [HideInInspector] public InputAction leftKey;
     [HideInInspector] public InputAction rightKey;
     [HideInInspector] public InputAction pause;
+
+    [HideInInspector] public InputAction test;
+    [HideInInspector] public InputAction reset;
 
     [Header("UI")]
     [HideInInspector] public InputAction navigate;
@@ -34,21 +39,21 @@ public class SC_InputManager : MonoBehaviour
 
     private void Awake()
     {
-        if(instance != null) Destroy(this.gameObject);
+        if (instance != null) Destroy(this.gameObject);
         instance = this;
         playerInputActions = new InputMap();
-        
+
         InitUIInputs();
         EnableUIInputs();
 
         InitGeneralInputs();
         EnableGeneralInputs();
-        
+
         InitDebugInputs();
         EnableDebugInputs();
 
         AttachToDeviceDetection();
-        
+
         // DontDestroyOnLoad(this.gameObject);
     }
 
@@ -68,7 +73,7 @@ public class SC_InputManager : MonoBehaviour
         trackedDevicePosition = playerInputActions.UI.TrackedDevicePosition;
         trackedDeviceOrientation = playerInputActions.UI.TrackedDevicePosition;
     }
-    
+
     /// <summary>
     /// Used to enable all of the Inputs in the UI map from the custom PlayerInputActions
     /// </summary>
@@ -85,7 +90,7 @@ public class SC_InputManager : MonoBehaviour
         trackedDevicePosition.Enable();
         trackedDeviceOrientation.Enable();
     }
-    
+
     /// <summary>
     /// Used to disable all of the Inputs in the UI map from the custom PlayerInputActions
     /// </summary>
@@ -115,6 +120,9 @@ public class SC_InputManager : MonoBehaviour
         rightKey = playerInputActions.General.Right;
 
         pause = playerInputActions.General.Pause;
+
+        test = playerInputActions.General.Test;
+        reset = playerInputActions.General.Reset;
     }
 
     /// <summary>
@@ -128,6 +136,9 @@ public class SC_InputManager : MonoBehaviour
         rightKey.Enable();
 
         pause.Enable();
+
+        test.Enable();
+        reset.Enable();
     }
 
     /// <summary>
@@ -138,11 +149,14 @@ public class SC_InputManager : MonoBehaviour
         upKey.Disable();
         downKey.Disable();
         leftKey.Disable();
-        rightKey.Enable();
+        rightKey.Disable();
 
         pause.Disable();
+
+        test.Disable();
+        reset.Disable();
     }
-    
+
     /// <summary>
     /// Init all fo the Inputs int the Debug map from the custom PlayerInputActions
     /// </summary>
@@ -150,7 +164,7 @@ public class SC_InputManager : MonoBehaviour
     {
         console = playerInputActions.Debug.Console;
     }
-    
+
     /// <summary>
     /// Used to enable all of the Inputs in the Debug map from the custom PlayerInputActions
     /// </summary>
@@ -178,8 +192,11 @@ public class SC_InputManager : MonoBehaviour
         rightKey.started += DetectDevice;
 
         pause.started += DetectDevice;
+
+        test.started += DetectDevice;
+        reset.started += DetectDevice;
     }
-    
+
     /// <summary>
     /// Detect which device is the input used from
     /// </summary>
