@@ -20,6 +20,8 @@ public class SC_UpdateUI : MonoBehaviour
 
     public Dictionary<String, Sprite> patternToImage = new Dictionary<String, Sprite>();
 
+    public List<String> displayTest = new List<String>();
+
     private void Awake()
     {
         sc_createPattern = GetComponent<SC_CreatePattern>();
@@ -34,6 +36,7 @@ public class SC_UpdateUI : MonoBehaviour
 
     public void DisplayPatternKeep(List<string> patternsKeep)
     {
+        Debug.Log("DisplayKeep");
         patternsKeep = sc_createPattern.keepPattern.ToList();
         // Désactiver tous les GameObjects d'abord
         foreach (var image in patternToImage.Values)
@@ -50,14 +53,11 @@ public class SC_UpdateUI : MonoBehaviour
             }
         }
 
-
-        //list<string> motifsaafficher = new list<string>() { "up", "right" };
-        //getcomponent<gestionimages>().afficherimages(motifsaafficher);
-
     }
 
     public void DisplayPatternThrow(List<string> patternsThrow)
     {
+        Debug.Log("DisplayThrow");
         patternsThrow = sc_createPattern.throwPattern.ToList();
         // Désactiver tous les GameObjects d'abord
         foreach (var image in patternToImage.Values)
