@@ -4,20 +4,20 @@ using UnityEngine.UI;
 
 public class GestionValeur : MonoBehaviour
 {
-    private int valeur = 0;
+    private int valeur = 250; 
     public TextMeshProUGUI texteValeur;
     public Slider slider;
-    public GameObject WinV;
-    public GameObject ObjetNegatif;
-    public Button boutonAugmenter; // Faites glisser le bouton d'augmentation ici
-    public Button boutonDiminuer;  // Faites glisser le bouton de diminution ici
+    public GameObject PanelVictoire;
+    public GameObject PanelDefaite;
+    public Button boutonAugmenter;
+    public Button boutonDiminuer;
 
     private bool desactiverBoutons = false;
 
     private void Start()
     {
-        ActualiserSlider(); // Appeler ActualiserSlider pour initialiser la valeur et le slider
-        VerifierVictoire(); // Vérifier si la victoire est déjà atteinte
+        ActualiserSlider();
+        VerifierVictoire();
     }
 
     public void AugmenterValeur()
@@ -54,62 +54,51 @@ public class GestionValeur : MonoBehaviour
     {
         if (slider != null)
         {
-            // Vérifiez si WinV ou ObjetNegatif est actif
-            if ((WinV != null && WinV.activeSelf) || (ObjetNegatif != null && ObjetNegatif.activeSelf))
+ 
+            if ((PanelVictoire != null && PanelVictoire.activeSelf) || (PanelDefaite != null && PanelDefaite.activeSelf))
             {
-                Debug.Log("DesactiverBoutons appelé depuis ActualiserSlider (condition 1)");
                 DesactiverBoutons();
             }
             else
             {
-                // Assurez-vous que la valeur reste dans la plage du Slider (0 à 500)
-                valeur = Mathf.Clamp(valeur, -100, 500);
 
-                // Définissez la valeur maximale du Slider (correspond à 100%)
-                float valeurMaximale = 500f; // Vous pouvez ajuster cela selon vos besoins
+                valeur = Mathf.Clamp(valeur, 0, 500);
 
-                // Calculez le pourcentage en fonction de la valeur actuelle
+                float valeurMaximale = 500f;
+
                 float pourcentage = (valeur / valeurMaximale);
 
-                // Mettez à jour la valeur du Slider
+          
                 slider.value = pourcentage;
 
-                // Vérifiez si la valeur est négative
-                if (valeur < 0 && ObjetNegatif != null)
+                if (valeur <= 0 && PanelDefaite != null)
                 {
-                    Debug.Log("ObjetNegatif activé depuis ActualiserSlider");
-                    // Activez l'objet ObjetNegatif
-                    ObjetNegatif.SetActive(true);
+                    PanelDefaite.SetActive(true);
+                    DesactiverBoutons();
+                }
+                else if (valeur == 500 && PanelVictoire != null)
+                {
+                    PanelVictoire.SetActive(true);
                     DesactiverBoutons();
                 }
                 else
                 {
-                    ActiverBoutons(); // Activer les boutons si aucune condition n'est remplie
+                    ActiverBoutons();
                 }
             }
         }
     }
 
-
-
     private void VerifierVictoire()
     {
-        // Vérifiez si WinV est actif
-        if (WinV != null && WinV.activeSelf)
+   
+        if (PanelVictoire != null && PanelVictoire.activeSelf)
         {
             DesactiverBoutons();
         }
 
-        // Vérifiez si la valeur atteint 500
-        if (valeur == 500 && WinV != null)
-        {
-            // Activez l'objet WinV
-            WinV.SetActive(true);
-            DesactiverBoutons();
-        }
-
-        // Vérifiez si ObjetNegatif est actif
-        if (ObjetNegatif != null && ObjetNegatif.activeSelf)
+  
+        if (PanelDefaite != null && PanelDefaite.activeSelf)
         {
             DesactiverBoutons();
         }
@@ -119,7 +108,6 @@ public class GestionValeur : MonoBehaviour
     {
         desactiverBoutons = true;
 
-        // Désactivez les boutons d'augmentation et de diminution
         if (boutonAugmenter != null)
         {
             boutonAugmenter.interactable = false;
@@ -135,7 +123,7 @@ public class GestionValeur : MonoBehaviour
     {
         desactiverBoutons = false;
 
-        // Activez les boutons d'augmentation et de diminution
+
         if (boutonAugmenter != null)
         {
             boutonAugmenter.interactable = true;
