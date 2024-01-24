@@ -2,6 +2,7 @@ using System;
 using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
+using System.Security.Cryptography;
 using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.InputSystem;
@@ -45,6 +46,7 @@ public class SC_CreatePattern : MonoBehaviour
         GetKeepPattern();
         GetThrowPattern();
         CheckEqual();
+        SendToUI();
     }
     private void ResetQTE()
     {
@@ -52,9 +54,14 @@ public class SC_CreatePattern : MonoBehaviour
         GetKeepPattern();
         GetThrowPattern();
         CheckEqual();
+        SendToUI();
         sc_playerManager.playerKeyPressed.Clear();
     }
 
+    /// <summary>
+    /// Génère un pattern de taille "QTELenght", en suivant les possibilités listées dans la liste "possibleKey".
+    /// Ce pattern est associé à la fonction "Keep" du jeu
+    /// </summary>
     private void GetKeepPattern()
     {
         List<String> sequence = new List<String>();
@@ -68,11 +75,18 @@ public class SC_CreatePattern : MonoBehaviour
         sequence.Clear();
     }
 
+    /// <summary>
+    /// Clear de la liste keepPattern
+    /// </summary>
     private void ClearKeepPattern()
     {
         keepPattern.Clear();
     }
 
+    /// <summary>
+    /// Génère un pattern de taille "QTELenght", en suivant les possibilités listées dans la liste "possibleKey".
+    /// Ce pattern est associé à la fonction "Throw" du jeu
+    /// </summary>
     private void GetThrowPattern()
     {
         List<String> sequence = new List<String>();
@@ -86,11 +100,20 @@ public class SC_CreatePattern : MonoBehaviour
         sequence.Clear();
     }
 
+    /// <summary>
+    /// Clear de la liste throwPattern
+    /// </summary>
     private void ClearThrowPattern()
     {
         throwPattern.Clear();
     }
 
+    /// <summary>
+    /// On compare si les deux liste générées pour garder ou jeter le chat sont identique.
+    /// Pour ça on utilise la méthode CompareList<T> au dessous.
+    /// Si les listes sont identiques, on relance l'aléatoire pour les liste.
+    /// Sinon on lance la méthode "SendToUi"
+    /// </summary>
     private void CheckEqual()
     {
         bool isEqual = CompareList(keepPattern, throwPattern);
@@ -98,15 +121,19 @@ public class SC_CreatePattern : MonoBehaviour
         {
             LaunchQTE();
         }
-        else
-        {
-            sc_updateUI.UpdatePatternBox();
-        }
     }
-
     bool CompareList<T>(List<T> liste1, List<T> liste2)
     {
         return Enumerable.SequenceEqual(liste1, liste2);
+    }
+
+    /// <summary>
+    /// Envoie les informations liées aux listes générées par ce script au script d'update de l'UI.
+    /// </summary>
+    private void SendToUI()
+    {
+        sc_updateUI.DisplayPatternKeep(keepPattern);
+        sc_updateUI.DisplayPatternThrow(throwPattern);
     }
 
 }
