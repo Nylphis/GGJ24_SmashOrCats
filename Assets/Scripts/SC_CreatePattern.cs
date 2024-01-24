@@ -9,7 +9,6 @@ using UnityEngine.InputSystem;
 
 public class SC_CreatePattern : MonoBehaviour
 {
-
     [SerializeField] SC_UpdateUI sc_updateUI;
     [SerializeField] SC_PlayerManager sc_playerManager;
 
@@ -32,6 +31,9 @@ public class SC_CreatePattern : MonoBehaviour
         GetThrowPattern();
     }
 
+
+
+    #region QTE management
     private void LaunchQTEInput(InputAction.CallbackContext ctx)
     {
         LaunchQTE();
@@ -126,6 +128,8 @@ public class SC_CreatePattern : MonoBehaviour
     {
         return Enumerable.SequenceEqual(liste1, liste2);
     }
+
+    #endregion
 
     /// <summary>
     /// Envoie les informations liées aux listes générées par ce script au script d'update de l'UI.
