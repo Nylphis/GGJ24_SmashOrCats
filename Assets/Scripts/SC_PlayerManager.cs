@@ -9,11 +9,15 @@ public class SC_PlayerManager : MonoBehaviour
 {
     [SerializeField] SC_CreatePattern sc_createPattern;
     [SerializeField] SC_UpdateUI sc_updateUI;
+    [SerializeField] SC_CatManager sc_catManager;
+
+
     public List<String> playerKeyPressed = new List<String>();
     private void Awake()
     {
         sc_createPattern = GetComponent<SC_CreatePattern>();
         sc_updateUI = GetComponent<SC_UpdateUI>();
+        sc_catManager = GetComponent<SC_CatManager>();
     }
     private void Start()
     {
@@ -23,31 +27,33 @@ public class SC_PlayerManager : MonoBehaviour
         SC_InputManager.instance.rightKey.started += Right;
     }
 
+    #region input detection
     private void Up(InputAction.CallbackContext ctx)
     {
         playerKeyPressed.Add("Up");
-        //print("Up");
         CheckList();
     }
     private void Down(InputAction.CallbackContext ctx)
     {
         playerKeyPressed.Add("Down");
-        //print("Down");
         CheckList();
     }
     private void Left(InputAction.CallbackContext ctx)
     {
         playerKeyPressed.Add("Left");
-        //print("Left");
         CheckList();
     }
     private void Right(InputAction.CallbackContext ctx)
     {
         playerKeyPressed.Add("Right");
-        //print("Right");
         CheckList();
     }
+    #endregion
 
+    /// <summary>
+    /// Se lance à chaque pression sur un touche.
+    /// Ajoute la touche pressée à une liste d'input + regarde au bout "QTELenght" inputs si la list correspond à un des patterns possible
+    /// </summary>
     private void CheckList()
     {
         if(playerKeyPressed.Count == sc_createPattern.QTELenght)
@@ -56,8 +62,11 @@ public class SC_PlayerManager : MonoBehaviour
             playerKeyPressed.Clear();
         }
     }
-
-    private void CheckPattern()
+    /// <summary>
+    /// Check les inputs joueurs et agit en fonction (est-ce que le joueur keep, throw, ou fail son QTE).
+    /// Envoi toutes ces informations vers le script "SC_CatManager".
+    /// </summary>
+    public void CheckPattern()
     {
         bool isKeep = CompareList(playerKeyPressed, sc_createPattern.keepPattern);
         bool isThrow = CompareList(playerKeyPressed, sc_createPattern.throwPattern);
@@ -66,19 +75,17 @@ public class SC_PlayerManager : MonoBehaviour
 
         if (isKeep)
         {
-            print("KEEP");
-            sc_updateUI.DisplayKeep();
+            sc_catManager.KeepCat();
         }
 
         if (isThrow)
         {
-            print("THROW");
-            sc_updateUI.DisplayThrow();
+            sc_catManager.ThrowCat();
         }
+
         if(!isKeep && !isThrow) 
         {
-            print("YOU SUCK");
-            sc_updateUI.DisplayYouSuck();
+            sc_catManager.QTEFailed();
         }
 
     }
