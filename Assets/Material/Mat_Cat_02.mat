@@ -122,8 +122,8 @@ Material:
     - _RimStep: 0.65
     - _RimStepSmooth: 0.4
     - _SampleGI: 0
-    - _ShadowStep: 0.48
-    - _ShadowStepSmooth: 0
+    - _ShadowStep: 0.531
+    - _ShadowStepSmooth: 0.036
     - _Smoothness: 0
     - _SmoothnessTextureChannel: 0
     - _SpecularHighlights: 1
