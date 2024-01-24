@@ -6,6 +6,7 @@ public class SC_CatManager : MonoBehaviour
 {
     public SC_UpdateUI sc_updateUI;
     public SC_TimerBar sc_timerBar;
+    public SC_PlayerManager sc_playerManager;
 
     public GameObject actualCat;
     public GameObject catSpawnPoint;
@@ -15,6 +16,7 @@ public class SC_CatManager : MonoBehaviour
 
     private void Awake()
     {
+        sc_playerManager = GetComponent<SC_PlayerManager>();
         sc_updateUI = GetComponent<SC_UpdateUI>();
     }
 
@@ -29,6 +31,7 @@ public class SC_CatManager : MonoBehaviour
         actualCat.transform.position = catSpawnPoint.transform.position;
         actualCat.transform.parent = catSpawnPoint.transform;
         sc_timerBar.ResetTimer();
+        sc_playerManager.playerKeyPressed.Clear();
     }
 
     public void KeepCat()
