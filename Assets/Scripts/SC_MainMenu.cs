@@ -8,6 +8,9 @@ public class SC_MainMenu : MonoBehaviour
 {
     public string levelToLoad;
     public GameObject creditsWindow;
+    public GameObject Tuto1;
+    public GameObject Tuto2;
+    public GameObject Tuto3;
     [SerializeField] private AudioSource buttonClick;
 
     // Liste des liens que vous souhaitez ouvrir
@@ -23,9 +26,10 @@ public class SC_MainMenu : MonoBehaviour
         "https://danlikesdelion.itch.io/",
         "https://jadgib.itch.io/",
         "https://marxan.itch.io/",
-
         // ... Ajoutez les liens restants ici
     };
+
+    private int currentTutoStep = 0; // 0: Aucun tutoriel, 1: Tuto1, 2: Tuto2, 3: Tuto3
 
     public void StartGame()
     {
@@ -53,10 +57,6 @@ public class SC_MainMenu : MonoBehaviour
             buttonClick.Play();
             OpenURL(links[index]);
         }
-        else
-        {
-  
-        }
     }
 
     public void QuitGame()
@@ -69,5 +69,36 @@ public class SC_MainMenu : MonoBehaviour
     {
         // Utilisation de Process.Start pour ouvrir l'URL
         Process.Start(url);
+    }
+
+    public void OpenTuto()
+    {
+        buttonClick.Play();
+
+        // Vérifie l'étape actuelle du tutoriel
+        switch (currentTutoStep)
+        {
+            case 0:
+                Tuto1.SetActive(true);
+                currentTutoStep = 1;
+                break;
+            case 1:
+                Tuto1.SetActive(false);
+                Tuto2.SetActive(true);
+                currentTutoStep = 2;
+                break;
+            case 2:
+                Tuto2.SetActive(false);
+                Tuto3.SetActive(true);
+                currentTutoStep = 3;
+                break;
+            case 3:
+                Tuto3.SetActive(false);
+                // Démarre le jeu
+                StartGame();
+                break;
+            default:
+                break;
+        }
     }
 }

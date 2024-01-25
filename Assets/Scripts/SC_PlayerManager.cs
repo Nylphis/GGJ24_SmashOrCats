@@ -13,7 +13,7 @@ public class SC_PlayerManager : MonoBehaviour
     [HideInInspector] public SC_LaunchFX sc_launchFX;
     [HideInInspector] public SC_PauseMenu sc_pauseMenu;
 
-    private bool isPaused;
+    private bool isPaused = false;
 
     public List<String> playerKeyPressed = new List<String>();
     private void Awake()

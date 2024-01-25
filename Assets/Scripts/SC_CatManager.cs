@@ -40,7 +40,7 @@ public class SC_CatManager : MonoBehaviour
         actualCat = SC_PoolOfCat.instance.GetCatFromPool();
         typeOfCat = actualCat.GetComponent<SC_IsGoodCat>().isGoodCat;
         actualCat.transform.position = catSpawnPoint.transform.position;
-        actualCat.transform.parent = catSpawnPoint.transform;
+        //actualCat.transform.parent = catSpawnPoint.transform;
         sc_timerBar.ResetTimer();
         sc_playerManager.playerKeyPressed.Clear();
     }
