@@ -10,6 +10,7 @@ public class SC_PlayerManager : MonoBehaviour
     [HideInInspector] public SC_CreatePattern sc_createPattern;
     [HideInInspector] public SC_UpdateUI sc_updateUI;
     [HideInInspector] public SC_CatManager sc_catManager;
+    [HideInInspector] public SC_LaunchFX sc_launchFX;
 
 
     public List<String> playerKeyPressed = new List<String>();
@@ -18,6 +19,7 @@ public class SC_PlayerManager : MonoBehaviour
         sc_createPattern = GetComponent<SC_CreatePattern>();
         sc_updateUI = GetComponent<SC_UpdateUI>();
         sc_catManager = GetComponent<SC_CatManager>();
+        sc_launchFX = GetComponent<SC_LaunchFX>();
     }
     private void Start()
     {
@@ -31,21 +33,25 @@ public class SC_PlayerManager : MonoBehaviour
     private void Up(InputAction.CallbackContext ctx)
     {
         playerKeyPressed.Add("Up");
+        sc_launchFX.PlayUpArrowFX();
         CheckList();
     }
     private void Down(InputAction.CallbackContext ctx)
     {
         playerKeyPressed.Add("Down");
+        sc_launchFX.PlayDownArrowFX();
         CheckList();
     }
     private void Left(InputAction.CallbackContext ctx)
     {
         playerKeyPressed.Add("Left");
+        sc_launchFX.PlayLeftArrowFX();
         CheckList();
     }
     private void Right(InputAction.CallbackContext ctx)
     {
         playerKeyPressed.Add("Right");
+        sc_launchFX.PlayRightArrowFX();
         CheckList();
     }
     #endregion

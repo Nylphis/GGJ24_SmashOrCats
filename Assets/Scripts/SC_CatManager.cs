@@ -10,6 +10,7 @@ public class SC_CatManager : MonoBehaviour
     [HideInInspector] public SC_PlayerManager sc_playerManager;
     [HideInInspector] public SC_Scoring sc_scoring;
     [HideInInspector] public SC_PublicInteraction sc_publicInteraction;
+    [HideInInspector] public SC_LaunchFX sc_launchFX;
 
     public float timeBetweenCat = 1f;
     public GameObject actualCat;
@@ -25,6 +26,7 @@ public class SC_CatManager : MonoBehaviour
         sc_playerManager = GetComponent<SC_PlayerManager>();
         sc_scoring = GetComponent<SC_Scoring>();
         sc_publicInteraction = GetComponent<SC_PublicInteraction>();
+        sc_launchFX = GetComponent<SC_LaunchFX>();
     }
 
     public void Start()
@@ -46,6 +48,7 @@ public class SC_CatManager : MonoBehaviour
         if (typeOfCat)
         {
             isGoodChoice = true;
+            //ajouter lancer animation cadeaux
         }
         else
         {
@@ -65,6 +68,7 @@ public class SC_CatManager : MonoBehaviour
         else
         {
             isGoodChoice= true;
+            sc_launchFX.PlayConfettisParticule();
         }
         ResultOfChoice();
         sc_updateUI.DisplayThrow();

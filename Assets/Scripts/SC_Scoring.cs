@@ -4,6 +4,8 @@ using UnityEngine.UI;
 
 public class SC_Scoring : MonoBehaviour
 {
+    public SC_LaunchFX sc_launchFX;
+
     public float startingValue = 250f; 
     public float maxValue = 500f;
     public float loosePoint = 50f;
@@ -15,6 +17,10 @@ public class SC_Scoring : MonoBehaviour
     public GameObject backGroundPanel;
     public GameObject panelDefaite;
 
+    private void Awake()
+    {
+        sc_launchFX = GetComponent<SC_LaunchFX>();
+    }
     private void Start()
     {
         startingValue = 250f;
@@ -41,6 +47,7 @@ public class SC_Scoring : MonoBehaviour
             float pourcentage = (startingValue / maxValue);
             slider.value = pourcentage;
             scoreBar.fillAmount = slider.value;
+            CheckScore();
 
             if (startingValue <= 0f && panelDefaite != null)
             {
@@ -52,6 +59,18 @@ public class SC_Scoring : MonoBehaviour
                 backGroundPanel.SetActive(true);
                 panelVictoire.SetActive(true);
             }
+        }
+    }
+
+    private void CheckScore()
+    {
+        if(slider.value >= 0.5)
+        {
+            sc_launchFX.PlayLaughParticule();
+        }
+        else
+        {
+            sc_launchFX.StopLaughParticule();
         }
     }
 }
