@@ -1,6 +1,7 @@
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.UIElements.Experimental;
 
 public class SC_CatManager : MonoBehaviour
 {
@@ -8,7 +9,9 @@ public class SC_CatManager : MonoBehaviour
     [HideInInspector] public SC_TimerBar sc_timerBar;
     [HideInInspector] public SC_PlayerManager sc_playerManager;
     [HideInInspector] public SC_Scoring sc_scoring;
+    [HideInInspector] public SC_PublicInteraction sc_publicInteraction;
 
+    public float timeBetweenCat = 1f;
     public GameObject actualCat;
     public GameObject catSpawnPoint;
     public bool typeOfCat;
@@ -21,6 +24,7 @@ public class SC_CatManager : MonoBehaviour
         sc_timerBar = GetComponent<SC_TimerBar>();
         sc_playerManager = GetComponent<SC_PlayerManager>();
         sc_scoring = GetComponent<SC_Scoring>();
+        sc_publicInteraction = GetComponent<SC_PublicInteraction>();
     }
 
     public void Start()
@@ -81,23 +85,26 @@ public class SC_CatManager : MonoBehaviour
         sc_updateUI.DisplayYouSuck();
     }
 
+    /// <summary>
+    /// En fonction de la réussite du joueur, déclenche la variation du score, les interactions du public et l'arrivée d'un nouveau chat
+    /// </summary>
     public void ResultOfChoice()
     {
         if(isGoodChoice)
         {
             sc_scoring.ScoreUP();
-            //augmenter le score
+            //add VFX cadeaux
             print("score up");
         }
         else
         {
             sc_scoring.ScoreDown();
-            //baisser le score
+            //add VFX mort
             print("scoredown");
         }
         SC_PoolOfCat.instance.ReturnCatToPool(actualCat);
-        NewCat();
-    }
 
+        sc_publicInteraction.PublicInteraction();
+    }
     
 }
