@@ -5,7 +5,7 @@ using UnityEngine.UI;
 
 public class SC_TimerBar : MonoBehaviour
 {
-    SC_PlayerManager playerManager;
+    [HideInInspector] public SC_PlayerManager playerManager;
 
     public Image timerBar;
     public float maxTime;

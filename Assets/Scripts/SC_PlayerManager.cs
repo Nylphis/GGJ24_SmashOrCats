@@ -7,9 +7,9 @@ using UnityEngine.InputSystem;
 
 public class SC_PlayerManager : MonoBehaviour
 {
-    [SerializeField] SC_CreatePattern sc_createPattern;
-    [SerializeField] SC_UpdateUI sc_updateUI;
-    [SerializeField] SC_CatManager sc_catManager;
+    [HideInInspector] public SC_CreatePattern sc_createPattern;
+    [HideInInspector] public SC_UpdateUI sc_updateUI;
+    [HideInInspector] public SC_CatManager sc_catManager;
 
 
     public List<String> playerKeyPressed = new List<String>();

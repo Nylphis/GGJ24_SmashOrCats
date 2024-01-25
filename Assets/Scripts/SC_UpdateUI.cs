@@ -7,7 +7,7 @@ using UnityEngine.UI;
 
 public class SC_UpdateUI : MonoBehaviour
 {
-    public SC_CreatePattern sc_createPattern;
+    [HideInInspector] public SC_CreatePattern sc_createPattern;
 
     public GameObject shoutKeep;
     public GameObject shoutThrow;

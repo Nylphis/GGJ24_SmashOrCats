@@ -4,9 +4,10 @@ using UnityEngine;
 
 public class SC_CatManager : MonoBehaviour
 {
-    public SC_UpdateUI sc_updateUI;
-    public SC_TimerBar sc_timerBar;
-    public SC_PlayerManager sc_playerManager;
+    [HideInInspector] public SC_UpdateUI sc_updateUI;
+    [HideInInspector] public SC_TimerBar sc_timerBar;
+    [HideInInspector] public SC_PlayerManager sc_playerManager;
+    [HideInInspector] public SC_Scoring sc_scoring;
 
     public GameObject actualCat;
     public GameObject catSpawnPoint;
@@ -16,8 +17,10 @@ public class SC_CatManager : MonoBehaviour
 
     private void Awake()
     {
-        sc_playerManager = GetComponent<SC_PlayerManager>();
         sc_updateUI = GetComponent<SC_UpdateUI>();
+        sc_timerBar = GetComponent<SC_TimerBar>();
+        sc_playerManager = GetComponent<SC_PlayerManager>();
+        sc_scoring = GetComponent<SC_Scoring>();
     }
 
     public void Start()
@@ -82,11 +85,13 @@ public class SC_CatManager : MonoBehaviour
     {
         if(isGoodChoice)
         {
+            sc_scoring.ScoreUP();
             //augmenter le score
             print("score up");
         }
         else
         {
+            sc_scoring.ScoreDown();
             //baisser le score
             print("scoredown");
         }
