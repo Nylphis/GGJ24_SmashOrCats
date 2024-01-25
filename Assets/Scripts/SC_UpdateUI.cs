@@ -13,6 +13,9 @@ public class SC_UpdateUI : MonoBehaviour
     public GameObject shoutThrow;
     public GameObject shoutSuck;
 
+    public GameObject keepBox;
+    public GameObject throwBox;
+
     public Sprite upImageSprite;
     public Sprite downImageSprite;
     public Sprite leftImageSprite;
@@ -33,60 +36,56 @@ public class SC_UpdateUI : MonoBehaviour
             {"Right", rightImageSprite}
         };
     }
-
-    public void DisplayPatternKeep(List<string> patternsKeep)
+    private void Start()
     {
-        Debug.Log("DisplayKeep");
-        patternsKeep = sc_createPattern.keepPattern.ToList();
-        // Désactiver tous les GameObjects d'abord
-        foreach (var image in patternToImage.Values)
-        {
-            //image.SetActive(false);
-        }
-
-        // Activer uniquement les GameObjects correspondant aux motifs dans la liste
-        foreach (var pattern in patternsKeep)
-        {
-            if (patternToImage.ContainsKey(pattern))
-            {
-                //patternToImage[pattern].SetActive(true);
-            }
-        }
-
+        DisplayPatternKeep();
     }
 
-    public void DisplayPatternThrow(List<string> patternsThrow)
+    public void DisplayPatternKeep()
     {
-        Debug.Log("DisplayThrow");
-        patternsThrow = sc_createPattern.throwPattern.ToList();
-        // Désactiver tous les GameObjects d'abord
-        foreach (var image in patternToImage.Values)
+        for (int i = 0; i < keepBox.transform.childCount; i++)
         {
-            //image.SetActive(false);
+            keepBox.transform.GetChild(i).GetComponent<Image>().sprite = patternToImage[sc_createPattern.keepPattern[i]];
         }
+    }
 
-        // Activer uniquement les GameObjects correspondant aux motifs dans la liste
-        foreach (var pattern in patternsThrow)
+    public void DisplayPatternThrow()
+    {
+        for (int i = 0; i < throwBox.transform.childCount; i++)
         {
-            if (patternToImage.ContainsKey(pattern))
-            {
-                //patternToImage[pattern].SetActive(true);
-            }
+            throwBox.transform.GetChild(i).GetComponent<Image>().sprite = patternToImage[sc_createPattern.throwPattern[i]];
         }
-
     }
     public void DisplayKeep()
     {
         shoutKeep.SetActive(true);
+        Invoke("HideKeep", 1);
     }
 
     public void DisplayThrow()
     {
         shoutThrow.SetActive(true);
+        Invoke("HideThrow", 1);
     }
 
     public void DisplayYouSuck()
     {
         shoutSuck.SetActive(true);
+        Invoke("HideYouSuck", 1);
+    }
+
+    public void HideKeep()
+    {
+        shoutKeep.SetActive(false);
+    }
+
+    public void HideThrow()
+    {
+        shoutThrow.SetActive(false);
+    }
+
+    public void HideYouSuck()
+    {
+        shoutSuck.SetActive(false);
     }
 }
