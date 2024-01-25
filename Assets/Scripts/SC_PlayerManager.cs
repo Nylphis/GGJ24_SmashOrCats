@@ -10,7 +10,10 @@ public class SC_PlayerManager : MonoBehaviour
     [HideInInspector] public SC_CreatePattern sc_createPattern;
     [HideInInspector] public SC_UpdateUI sc_updateUI;
     [HideInInspector] public SC_CatManager sc_catManager;
+    [HideInInspector] public SC_LaunchFX sc_launchFX;
+    [HideInInspector] public SC_PauseMenu sc_pauseMenu;
 
+    private bool isPaused;
 
     public List<String> playerKeyPressed = new List<String>();
     private void Awake()
@@ -18,6 +21,8 @@ public class SC_PlayerManager : MonoBehaviour
         sc_createPattern = GetComponent<SC_CreatePattern>();
         sc_updateUI = GetComponent<SC_UpdateUI>();
         sc_catManager = GetComponent<SC_CatManager>();
+        sc_launchFX = GetComponent<SC_LaunchFX>();
+        sc_pauseMenu = GetComponent<SC_PauseMenu>();
     }
     private void Start()
     {
@@ -25,28 +30,74 @@ public class SC_PlayerManager : MonoBehaviour
         SC_InputManager.instance.downKey.started += Down;
         SC_InputManager.instance.leftKey.started += Left;
         SC_InputManager.instance.rightKey.started += Right;
+        SC_InputManager.instance.pause.started += Pause;
     }
 
     #region input detection
     private void Up(InputAction.CallbackContext ctx)
     {
-        playerKeyPressed.Add("Up");
-        CheckList();
+        if (isPaused)
+        {
+
+        }
+        else
+        {
+            playerKeyPressed.Add("Up");
+            sc_launchFX.PlayUpArrowFX();
+            CheckList();
+        }
     }
     private void Down(InputAction.CallbackContext ctx)
     {
-        playerKeyPressed.Add("Down");
-        CheckList();
+        if (isPaused)
+        {
+
+        }
+        else
+        {
+            playerKeyPressed.Add("Down");
+            sc_launchFX.PlayDownArrowFX();
+            CheckList();
+        }
     }
     private void Left(InputAction.CallbackContext ctx)
     {
-        playerKeyPressed.Add("Left");
-        CheckList();
+        if (isPaused)
+        {
+
+        }
+        else
+        {
+            playerKeyPressed.Add("Left");
+            sc_launchFX.PlayLeftArrowFX();
+            CheckList();
+        }
     }
     private void Right(InputAction.CallbackContext ctx)
     {
-        playerKeyPressed.Add("Right");
-        CheckList();
+        if (isPaused)
+        {
+
+        }
+        else
+        {
+            playerKeyPressed.Add("Right");
+            sc_launchFX.PlayRightArrowFX();
+            CheckList();
+        }
+    }
+    private void Pause(InputAction.CallbackContext ctx)
+    {
+        if (!isPaused)
+        {
+            isPaused = true;
+            sc_pauseMenu.EnablePauseMenu();
+        }
+        else
+        {
+            isPaused = false;
+            sc_pauseMenu.DisablePauseMenu();
+        }
     }
     #endregion
 
