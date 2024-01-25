@@ -9127,6 +9127,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 2090093570822769284, guid: 8975510e0af55334497d750fc6b9ba2c,
         type: 3}
+      propertyPath: m_LocalScale.y
+      value: 0.87
+      objectReference: {fileID: 0}
+    - target: {fileID: 2090093570822769284, guid: 8975510e0af55334497d750fc6b9ba2c,
+        type: 3}
       propertyPath: m_LocalPosition.x
       value: -0.47
       objectReference: {fileID: 0}
@@ -9173,6 +9178,11 @@ PrefabInstance:
     - target: {fileID: 2090093570822769284, guid: 8975510e0af55334497d750fc6b9ba2c,
         type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2090093570822769284, guid: 8975510e0af55334497d750fc6b9ba2c,
+        type: 3}
+      propertyPath: m_ConstrainProportionsScale
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 9160252992509454344, guid: 8975510e0af55334497d750fc6b9ba2c,
