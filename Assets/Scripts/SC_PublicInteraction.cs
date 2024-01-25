@@ -40,5 +40,6 @@ public class SC_PublicInteraction : MonoBehaviour
     public void SendNewCat()
     {
         sc_catManager.NewCat();
+        sc_catManager.newCatIsHere = true;
     }
 }
