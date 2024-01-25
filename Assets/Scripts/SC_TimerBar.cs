@@ -1,19 +1,39 @@
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
-using DentedPixel;
+using UnityEngine.UI;
 
 public class SC_TimerBar : MonoBehaviour
 {
-    public GameObject timerBar;
-    public int time;
+    SC_PlayerManager playerManager;
 
+    public Image timerBar;
+    public float maxTime;
+    public float timeLeft;
+    private void Awake()
+    {
+        playerManager = GetComponent<SC_PlayerManager>();
+    }
     private void Start()
     {
-        AnimateBar();
+        timeLeft = maxTime;
     }
-    public void AnimateBar()
+
+    public void ResetTimer()
     {
-        LeanTween.scaleX(timerBar, 0, time);
+        timeLeft = maxTime;
+    }
+
+    private void Update()
+    {
+        if(timeLeft > 0)
+        {
+            timeLeft -= Time.deltaTime;
+            timerBar.fillAmount = timeLeft / maxTime;
+        }
+        else
+        {
+            playerManager.CheckPattern();
+        }
     }
 }

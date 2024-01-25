@@ -27,8 +27,9 @@ public class SC_CreatePattern : MonoBehaviour
     {
         SC_InputManager.instance.test.started += LaunchQTEInput;
         SC_InputManager.instance.reset.started += ResetQTEInput;
-        GetKeepPattern();
-        GetThrowPattern();
+        //GetKeepPattern();
+        //GetThrowPattern();
+        LaunchQTE();
     }
 
 
@@ -136,8 +137,8 @@ public class SC_CreatePattern : MonoBehaviour
     /// </summary>
     private void SendToUI()
     {
-        sc_updateUI.DisplayPatternKeep(keepPattern);
-        sc_updateUI.DisplayPatternThrow(throwPattern);
+        sc_updateUI.DisplayPatternKeep();
+        sc_updateUI.DisplayPatternThrow();
     }
 
 }
