@@ -50,7 +50,7 @@ public class SC_CatManager : MonoBehaviour
         if (typeOfCat)
         {
             isGoodChoice = true;
-            //ajouter lancer animation cadeaux
+            sc_launchFX.PlayCadeauAnimation();
         }
         else
         {
