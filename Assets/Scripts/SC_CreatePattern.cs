@@ -9,8 +9,8 @@ using UnityEngine.InputSystem;
 
 public class SC_CreatePattern : MonoBehaviour
 {
-    [SerializeField] SC_UpdateUI sc_updateUI;
-    [SerializeField] SC_PlayerManager sc_playerManager;
+    [HideInInspector] public SC_UpdateUI sc_updateUI;
+    [HideInInspector] public SC_PlayerManager sc_playerManager;
 
     public int QTELenght;
     public List<String> possibleKey = new List<String> { "Up", "Down", "Left", "Right"};
