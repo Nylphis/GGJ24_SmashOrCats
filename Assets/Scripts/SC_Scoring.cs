@@ -5,6 +5,7 @@ using UnityEngine.UI;
 public class SC_Scoring : MonoBehaviour
 {
     public SC_LaunchFX sc_launchFX;
+    public SC_EndGame sc_endGame;
 
     public float startingValue = 250f; 
     public float maxValue = 500f;
@@ -20,6 +21,7 @@ public class SC_Scoring : MonoBehaviour
     private void Awake()
     {
         sc_launchFX = GetComponent<SC_LaunchFX>();
+        sc_endGame = GetComponent<SC_EndGame>();
     }
     private void Start()
     {
@@ -51,13 +53,13 @@ public class SC_Scoring : MonoBehaviour
 
             if (startingValue <= 0f && panelDefaite != null)
             {
-                backGroundPanel.SetActive(true);
-                panelDefaite.SetActive(true);
+                sc_endGame.EnableDefeat();
+                //défaite
             }
             else if (startingValue == maxValue && panelVictoire != null)
             {
-                backGroundPanel.SetActive(true);
-                panelVictoire.SetActive(true);
+                sc_endGame.EnableVictory();
+                //victoire
             }
         }
     }

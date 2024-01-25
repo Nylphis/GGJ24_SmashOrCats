@@ -6,11 +6,11 @@ using UnityEngine.SceneManagement;
 public class SC_EndGame : MonoBehaviour
 {
 
-    public GameObject endGameCanva;
-    public GameObject victoryObj;
-    public GameObject defeatObj;
+    public GameObject victoryCanva;
+    public GameObject defeatCanva;
 
-    public string levelToLoad;
+    public string loadMainMenu;
+    public string restartMainScene;
 
     public void Awake()
     {
@@ -19,19 +19,20 @@ public class SC_EndGame : MonoBehaviour
     public void EnableVictory()
     {
         Time.timeScale = 0f;
-        endGameCanva.SetActive(true);
-        victoryObj.SetActive(true);
+        victoryCanva.SetActive(true);
     }
 
     public void EnableDefeat()
     {
         Time.timeScale = 0f;
-        endGameCanva.SetActive(true);
-        defeatObj.SetActive(true);
+        defeatCanva.SetActive(true);
     }
-
+    public void Restart()
+    {
+        SceneManager.LoadScene(restartMainScene);
+    }
     public void ReturnToMenu()
     {
-        SceneManager.LoadScene(levelToLoad);
+        SceneManager.LoadScene(loadMainMenu);
     }
 }
