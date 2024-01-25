@@ -396,6 +396,21 @@ PrefabInstance:
       propertyPath: m_Name
       value: VFX_Dust
       objectReference: {fileID: 0}
+    - target: {fileID: 9071712684740699601, guid: 90125e8a9e657074d80c2a40c98a35d7,
+        type: 3}
+      propertyPath: InitialModule.startColor.minColor.b
+      value: 0.26981127
+      objectReference: {fileID: 0}
+    - target: {fileID: 9071712684740699601, guid: 90125e8a9e657074d80c2a40c98a35d7,
+        type: 3}
+      propertyPath: InitialModule.startColor.minColor.g
+      value: 0.66379106
+      objectReference: {fileID: 0}
+    - target: {fileID: 9071712684740699601, guid: 90125e8a9e657074d80c2a40c98a35d7,
+        type: 3}
+      propertyPath: InitialModule.startColor.minColor.r
+      value: 1
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
