@@ -27,8 +27,6 @@ public class SC_CreatePattern : MonoBehaviour
     {
         SC_InputManager.instance.test.started += LaunchQTEInput;
         SC_InputManager.instance.reset.started += ResetQTEInput;
-        //GetKeepPattern();
-        //GetThrowPattern();
         LaunchQTE();
     }
 
@@ -65,7 +63,7 @@ public class SC_CreatePattern : MonoBehaviour
     /// Génère un pattern de taille "QTELenght", en suivant les possibilités listées dans la liste "possibleKey".
     /// Ce pattern est associé à la fonction "Keep" du jeu
     /// </summary>
-    private void GetKeepPattern()
+    public void GetKeepPattern()
     {
         List<String> sequence = new List<String>();
         for (int i = 0; i < QTELenght; i++)
@@ -90,7 +88,7 @@ public class SC_CreatePattern : MonoBehaviour
     /// Génère un pattern de taille "QTELenght", en suivant les possibilités listées dans la liste "possibleKey".
     /// Ce pattern est associé à la fonction "Throw" du jeu
     /// </summary>
-    private void GetThrowPattern()
+    public void GetThrowPattern()
     {
         List<String> sequence = new List<String>();
         for (int i = 0; i < QTELenght; i++)
@@ -135,7 +133,7 @@ public class SC_CreatePattern : MonoBehaviour
     /// <summary>
     /// Envoie les informations liées aux listes générées par ce script au script d'update de l'UI.
     /// </summary>
-    private void SendToUI()
+    public void SendToUI()
     {
         sc_updateUI.DisplayPatternKeep();
         sc_updateUI.DisplayPatternThrow();
