@@ -45,7 +45,7 @@ Material:
         m_Scale: {x: 1, y: 1}
         m_Offset: {x: 0, y: 0}
     - _DiffuseTexture:
-        m_Texture: {fileID: 2800000, guid: d0ce13c945696154092e5052771c3cfc, type: 3}
+        m_Texture: {fileID: 2800000, guid: cc83aea0fa13dc640bca8fbb8602ea85, type: 3}
         m_Scale: {x: 1, y: 1}
         m_Offset: {x: 0, y: 0}
     - _EmissionMap:
