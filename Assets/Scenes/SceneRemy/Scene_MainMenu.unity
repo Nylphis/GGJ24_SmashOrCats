@@ -312,10 +312,8 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: 'La Combinaison "Throw" est effectue pour eloigner les intrus.
-
-    Utilisez
-    la sur les intrus qui se font passer pour des chats'
+  m_text: "The \u201CThrow\u201D Combination is performed to ward off intruders.\r\nUse
+    it on intruders pretending to be cats"
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 0590213d958847d41b2b2f414641181e, type: 2}
   m_sharedMaterial: {fileID: -8447779041253083787, guid: 0590213d958847d41b2b2f414641181e,
@@ -2907,7 +2905,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: Au debut de chaque partie, deux combinaisons vous sont presenter
+  m_text: At the start of each game, two combinations are presented to you
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 0590213d958847d41b2b2f414641181e, type: 2}
   m_sharedMaterial: {fileID: -8447779041253083787, guid: 0590213d958847d41b2b2f414641181e,
@@ -4053,10 +4051,8 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: 'La Combinaison "Keep" est effectue pour renvoyer le chat en loge.
-
-    Utilisez
-    la sur les chats normaux'
+  m_text: "The \u201CKeep\u201D Combination is performed to return the cat to the
+    box.\r\nUse it on normal cats"
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 0590213d958847d41b2b2f414641181e, type: 2}
   m_sharedMaterial: {fileID: -8447779041253083787, guid: 0590213d958847d41b2b2f414641181e,
